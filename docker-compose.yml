@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16 # Using PostgreSQL 16 as Django requires version 14 or later
+    volumes:
+      - pgdata:/var/lib/postgresql/data # Persistent volume for database data
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5432:5432" # Map host port 5432 to container port 5432
+
+  web:
+    build: . # Build the Django image from the current directory (where Dockerfile is)
+    command: python manage.py runserver 0.0.0.0:8000 # Command to run Django dev server
+    volumes:
+      - .:/app # Mount the current project directory into the container
+    ports:
+      - "8000:8000" # Map host port 8000 to container port 8000
+    environment: # These environment variables are crucial for Django to connect to PostgreSQL
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: db # Use the service name 'db' as the hostname for the database container
+      DB_PORT: 5432
+    depends_on:
+      - db # Ensure 'db' service starts before 'web'
+
+volumes:
+  pgdata: # Define the named volume for PostgreSQL data

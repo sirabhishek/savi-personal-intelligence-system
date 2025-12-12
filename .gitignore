@@ -1,0 +1,35 @@
+# Python
+*.pyc
+__pycache__/
+.env            # IMPORTANT: Do NOT commit your .env file with sensitive credentials!
+*.sqlite3
+venv/
+.pytest_cache/
+.coverage
+
+# Django specific
+/media
+/static
+*.log
+local_settings.py
+
+# Docker specific
+/.dockerignore # This file should usually be committed, but sometimes people exclude it. Keeping it here just in case.
+# Ignore Docker-related temporary files and volumes
+*.db
+*.log
+*.bak
+*.swp
+*.swo
+
+# Docker Compose specific
+# Ignore the generated volumes directory if not explicitly named by docker-compose
+# If you used a named volume like 'pgdata', Docker manages it, not Git.
+# But if a bind mount creates a directory, you might want to ignore it.
+# For 'pgdata', the data is stored by Docker outside the project, so no direct ignore needed here.
+# However, if any other temporary Docker files are created in your root, add them.
+
+# IDE specific files (e.g., for VS Code)
+.vscode/
+.history/
+*.code-workspace
