@@ -41,7 +41,34 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'app', # My new app
+    'rest_framework',  # Required for Django REST Framework
+    'rest_framework.authtoken', # Required for TokenAuthentication
 ]
+
+# Django REST Framework settings
+# Remember to run: pip install djangorestframework djangorestframework-simplejwt
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.TokenAuthentication',  # For token-based authentication
+        # 'rest_framework_simplejwt.authentication.JWTAuthentication', # Uncomment if using JWT
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated', # Requires authentication for most views
+    ],
+    'DEFAULT_PARSER_CLASSES': [
+        'rest_framework.parsers.JSONParser',
+        'rest_framework.parsers.FormParser',
+        'rest_framework.parsers.MultiPartParser',
+    ],
+    'DEFAULT_RENDERER_CLASSES': [
+        'rest_framework.renderers.JSONRenderer',
+        'rest_framework.renderers.BrowsableAPIRenderer',
+    ],
+}
+
+# If using TokenAuthentication, remember to run 'python manage.py makemigrations' and 'python manage.py migrate'
+# after adding 'rest_framework.authtoken' to INSTALLED_APPS for the token model.
+# If you extend the User model and set AUTH_USER_MODEL, ensure that rest_framework.authtoken is after your app in INSTALLED_APPS.
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -123,6 +150,8 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+
+AUTH_USER_MODEL = 'app.CustomUser'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
